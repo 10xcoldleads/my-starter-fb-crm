@@ -55,6 +55,8 @@ Facebook randomizes CSS class names; never select by class. Use:
 ## CSP & safety
 - Escape every lead field before putting it in HTML (Facebook data is untrusted).
 - **Never use inline event handlers** (`onerror="…"`, `onclick="…"`) on Facebook — its Content-Security-Policy blocks them and floods the console. Attach with `addEventListener` after setting innerHTML.
+- **URLs:** only ever render or store `http(s)` URLs — escaping does NOT stop a `javascript:` href. Use the `safeUrl()` helper (client) for any `href`/`src` from lead data, and `cleanUrl()` (worker) before storing `profile_url`/`profile_pic`. Already wired in `content.js`, `popup.js`, and `api/index.js`.
+- **API auth:** the Worker is intentionally unauthenticated for the first build. If the user wants to store real data, offer to add a bearer-token check (`env.API_TOKEN` Worker secret + an `Authorization` header on every extension fetch). Don't claim the API is "secure" — it's open by default.
 
 ## Commands (run via `npx` — they're installed locally)
 - DB: `cd api && npx wrangler d1 create crm-db` → paste id into `wrangler.toml`

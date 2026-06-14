@@ -29,6 +29,8 @@
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => (
     { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // Only allow http(s) URLs — escaping alone does NOT stop a `javascript:` href.
+  const safeUrl = (u) => { try { const x = new URL(u); return (x.protocol === "https:" || x.protocol === "http:") ? x.href : ""; } catch { return ""; } };
 
   // ---------- PROFILE DETECTION (for the Save button) ----------
   // We show the button on any profile-shaped URL where we can read a name.
@@ -163,9 +165,9 @@
       if (!leads.length) { body.innerHTML = '<div style="color:#9aa4b2">No leads yet. Open a profile and click “Save to CRM.”</div>'; return; }
       body.innerHTML = leads.map(l =>
         '<div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #1c1f27">' +
-        '<img src="' + esc(l.profile_pic || "") + '" style="width:34px;height:34px;border-radius:50%;object-fit:cover;background:#333"/>' +
+        '<img src="' + esc(safeUrl(l.profile_pic)) + '" style="width:34px;height:34px;border-radius:50%;object-fit:cover;background:#333"/>' +
         '<div><div style="font-weight:600">' + esc(l.name) + '</div>' +
-        '<a href="' + esc(l.profile_url || "#") + '" target="_blank" style="color:#4a9eff;font-size:12px;text-decoration:none">Open profile →</a></div></div>'
+        '<a href="' + esc(safeUrl(l.profile_url) || "#") + '" target="_blank" rel="noopener" style="color:#4a9eff;font-size:12px;text-decoration:none">Open profile →</a></div></div>'
       ).join("");
       // Hide broken avatars WITHOUT an inline onerror — Facebook's CSP blocks
       // inline event handlers, so we attach the listener the CSP-safe way.

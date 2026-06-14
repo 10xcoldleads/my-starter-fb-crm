@@ -39,6 +39,15 @@ CUSTOMIZE-YOUR-CRM-PRD.md   turn this into a real pipeline/tagging CRM
 ## Make it yours
 Once it runs, open **[`CUSTOMIZE-YOUR-CRM-PRD.md`](CUSTOMIZE-YOUR-CRM-PRD.md)** to add a sales **pipeline**, **tags**, notes, and follow-ups — turning a lead list into a CRM that converts. Answer 5 questions, then have Claude build it one feature at a time (criticize + test each).
 
+## ⚠️ Security — read before you store real leads
+To keep the first build simple, **the API has no login.** Anyone who learns your `*.workers.dev` URL can read or add leads. That's fine while you're learning with test data — but **before you store real people's info, lock it down.** The easiest hardening (a great next exercise — just ask Claude to do it):
+
+1. **Add a secret token:** `cd api && npx wrangler secret put API_TOKEN` (type any long random string).
+2. **Check it in the Worker:** reject any request whose `Authorization: Bearer <token>` header doesn't match `env.API_TOKEN`.
+3. **Send it from the extension:** add the same header to every `fetch` in `content.js`/`popup.js`.
+
+The XSS and input-validation hardening (only `http(s)` URLs are ever stored or rendered — never `javascript:`) is already built in.
+
 ## The four ideas that carry over to anything you build
 1. **Own your stack.** No code + no database = no business.
 2. **Use AI as an agent, not a search engine.** Give it context, rules, memory, and terminal access.

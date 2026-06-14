@@ -22,10 +22,10 @@ async function load() {
     // attacker-controlled text — never trust it raw inside HTML.
     listEl.innerHTML = leads.map((l) => `
       <li>
-        <img src="${escapeHtml(l.profile_pic || "")}" alt="" />
+        <img src="${escapeHtml(safeUrl(l.profile_pic))}" alt="" />
         <div>
           <div class="name">${escapeHtml(l.name)}</div>
-          <a href="${escapeHtml(l.profile_url || "#")}" target="_blank" rel="noopener">Open profile →</a>
+          <a href="${escapeHtml(safeUrl(l.profile_url) || "#")}" target="_blank" rel="noopener">Open profile →</a>
         </div>
       </li>`).join("");
     // Extension pages block inline onerror too — hide broken avatars via a listener.
@@ -41,6 +41,12 @@ function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (c) => (
     { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
   ));
+}
+
+// Only allow http(s) URLs — escaping alone does NOT stop a `javascript:` href.
+function safeUrl(u) {
+  try { const x = new URL(u); return (x.protocol === "https:" || x.protocol === "http:") ? x.href : ""; }
+  catch { return ""; }
 }
 
 load();
