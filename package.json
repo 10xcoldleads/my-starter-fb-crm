@@ -1,0 +1,19 @@
+{
+  "name": "my-facebook-crm",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Facebook Leads CRM you own — Chrome extension + Cloudflare Worker + D1.",
+  "scripts": {
+    "setup": "npm install && npx playwright install chromium",
+    "login": "npx wrangler login",
+    "db:create": "cd api && npx wrangler d1 create crm-db",
+    "db:apply": "cd api && npx wrangler d1 execute crm-db --remote --file=./schema.sql",
+    "deploy": "cd api && npx wrangler deploy",
+    "dev": "cd api && npx wrangler dev --local",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "wrangler": "^4.0.0"
+  }
+}

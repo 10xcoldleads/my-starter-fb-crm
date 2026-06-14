@@ -1,0 +1,11 @@
+# Tells Cloudflare how to deploy your Worker and which database to bind.
+# database_id gets filled in for you when you run:  wrangler d1 create crm-db
+
+name = "my-facebook-crm"
+main = "index.js"
+compatibility_date = "2024-09-01"
+
+[[d1_databases]]
+binding = "DB"                 # this is why the code says env.DB
+database_name = "crm-db"
+database_id = "PASTE_YOUR_DATABASE_ID_HERE"

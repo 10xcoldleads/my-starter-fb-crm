@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body { width: 340px; margin: 0; font: 14px system-ui, sans-serif; background: #0f1117; color: #e8e8e8; }
+    header { padding: 14px 16px; background: #1877f2; color: #fff; font-weight: 700; font-size: 15px; }
+    #count { padding: 8px 16px; color: #9aa4b2; font-size: 12px; border-bottom: 1px solid #222; }
+    ul { list-style: none; margin: 0; padding: 0; max-height: 380px; overflow-y: auto; }
+    li { display: flex; gap: 10px; align-items: center; padding: 10px 16px; border-bottom: 1px solid #1c1f27; }
+    li img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: #333; flex: 0 0 auto; }
+    li .name { font-weight: 600; }
+    li a { color: #4a9eff; text-decoration: none; font-size: 12px; }
+    .empty { padding: 24px 16px; color: #9aa4b2; text-align: center; }
+    .community { display: block; padding: 11px 16px; border-top: 1px solid #222; color: #4a9eff; text-decoration: none; font-size: 12px; text-align: center; }
+    .community:hover { background: #161b22; }
+  </style>
+</head>
+<body>
+  <header>My Facebook CRM</header>
+  <div id="count">Loading…</div>
+  <ul id="list"></ul>
+  <a class="community" href="https://join.clawrevops.ai" target="_blank" rel="noopener">Learn to build apps like this → join.clawrevops.ai</a>
+  <script src="popup.js"></script>
+</body>
+</html>
